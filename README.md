@@ -2,38 +2,44 @@
 
 《战舰世界》英国 X 级战列舰 **无比（Incomparable）** 专用外观模组。朱漆和炭黑船体配金色饰线，舰桥使用蓝青琉璃和琥珀灯，舰尾甲板绘有心月狐全身像。
 
-**[下载 v3.8.2 单舰安装包（ZIP，159.3 MiB）](https://github.com/sakurakoujirunax/WoWS-Incomparable-MoonFox/releases/download/v3.8.2/WoWS-Incomparable-MoonFox-13699633-v3.8.2.zip)** · [版本说明](https://github.com/sakurakoujirunax/WoWS-Incomparable-MoonFox/releases/tag/v3.8.2)
+**[下载 v3.8.2 单舰安装包 · 安装器 r2（159.3 MiB）](https://github.com/sakurakoujirunax/WoWS-Incomparable-MoonFox/releases/download/v3.8.2-r2/WoWS-Incomparable-MoonFox-v3.8.2-r2.zip)** · [版本说明](https://github.com/sakurakoujirunax/WoWS-Incomparable-MoonFox/releases/tag/v3.8.2-r2)
 
-适配 Steam 客户端 **15.11.0**，构建号 **13699633**。其他客户端版本的兼容性尚未验证。请下载上方安装包，GitHub 自动生成的 Source code 压缩包只含项目说明。
+请下载上方 ZIP。GitHub 自动生成的 Source code 压缩包只含说明。已装 v3.8.2 且显示正常的玩家可以等游戏下次更新时再用新版安装器，皮肤图案没有变化。
 
-## 安装与查看
+## 安装
 
-1. 退出游戏，将下载的 ZIP 完整解压到独立文件夹。保留该文件夹，卸载时还会用到。
-2. 默认游戏目录为 `E:\SteamLibrary\steamapps\common\World of Warships`。使用此目录时，双击 `Install.cmd`，等待出现 `Install OK - incomparable`。
-3. 启动游戏，在港口选择无比，进入「外观 → 涂装」并选择标准外观。从舰尾上方向舰艏俯视，可以在后主炮与尾旗杆之间看到彩绘。
+1. 退出游戏，将 ZIP 完整解压到独立文件夹。保留该文件夹，校验与卸载时还会用到。
+2. 双击 `Install.cmd`。安装器会查找 Steam 游戏库、注册表记录和本机各盘常见安装目录。找到多个客户端时按序号选择。未找到时可粘贴包含 `bin` 的游戏根目录，直接回车取消。
+3. 安装器会显示目标目录。出现 `Install OK - incomparable` 后启动游戏，在港口选择无比，进入「外观 → 涂装」并选择标准外观。从舰尾上方向舰艏俯视，可以在后主炮与尾旗杆之间看到彩绘。
 
-游戏装在其他位置时，在解压目录打开 PowerShell，把示例路径换成实际的游戏根目录，再执行安装命令。
+## 游戏更新后
+
+再次退出游戏并运行 `Install.cmd`。安装器每次都会按数值比较 `bin` 下的纯数字文件夹，选取最大值并写入该目录的 `res_mods`。例如同时存在 `9999999`、`13699633`、`20000001` 和 `backup` 时，目标为 `bin\20000001\res_mods\`。其他版本目录保持原样。
+
+皮肤已在 Steam 版 **15.11.0（13699633）** 校验。安装器可以选择新版本目录，游戏资源变化仍可能影响显示。部分特殊外观使用独立舰模，可能遮挡彩绘。回放若未加载单舰模型，部分共用部件可能显示原色。
+
+## 校验与卸载
+
+双击 `Verify.cmd` 检查已安装的文件。卸载时退出游戏，双击 `Uninstall.cmd`。两个命令默认也选择数值最大的版本目录。
+
+若想手动指定游戏目录，在解压目录打开 PowerShell，把示例路径换成实际游戏根目录。
 
 ```powershell
 .\Install.cmd -GameRoot "D:\Games\World of Warships"
 ```
 
-模组文件安装在游戏目录的 `bin\13699633\res_mods\` 下。部分特殊外观使用独立舰模，可能遮挡彩绘。回放若未加载单舰模型，部分共用部件可能显示原色。
-
-## 卸载
-
-退出游戏，双击解压目录里的 `Uninstall.cmd`。使用自定义路径安装时，请沿用同一游戏目录。
+若要卸载旧版本目录中的皮肤，加上对应的 `-Build` 参数。
 
 ```powershell
-.\Uninstall.cmd -GameRoot "D:\Games\World of Warships"
+.\Uninstall.cmd -GameRoot "D:\Games\World of Warships" -Build 13699633
 ```
 
-## 文件校验
+## 安装包校验
 
-`WoWS-Incomparable-MoonFox-13699633-v3.8.2.zip` 的 SHA-256 校验值为
+`WoWS-Incomparable-MoonFox-v3.8.2-r2.zip` 的 SHA-256 校验值为
 
 ```text
-e1bb83ab8789a3b56ee7e360e7b6d1ffb9221412556cb9ed78d093028770fb78
+be951a44a8b0443be5241d34f25ee2f505077eb8a3aa89526a6b20c13773a606
 ```
 
 本项目为非官方玩家外观模组，仅发布无比单舰安装包。
